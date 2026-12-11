@@ -36,6 +36,8 @@ chmod +x scripts/check-secrets.sh
 ln -sf ../../scripts/check-secrets.sh .git/hooks/pre-push
 ```
 
+The script follows that symlink back to the repository before it scans. A copy of the hook under `.git/hooks/` uses the worktree Git reports instead.
+
 ## Start a build folder
 
 From the repository root:
