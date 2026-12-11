@@ -1,0 +1,70 @@
+name: Repro report
+description: Say whether a build worked, or name the step where you got stuck.
+title: "[repro]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A report that says "worked" is as useful as one that says where it failed.
+        Compare your setup with that build's VERSIONS.md, and do not paste API keys, tokens, passwords, or cookies.
+
+        The build index is empty until the first write-up is published. If you are early, say which demo you tried anyway.
+
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: Folder under builds/, such as 001-short-name. Use "none yet" if the index is still empty.
+      placeholder: 001-short-name
+    validations:
+      required: true
+
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Worked, same result
+        - Worked, with a difference worth noting
+        - Stuck
+        - Failed
+    validations:
+      required: true
+
+  - type: input
+    id: step
+    attributes:
+      label: Where it stopped
+      description: File and step, if you did not finish. Example COMMANDS.md step 4.
+      placeholder: COMMANDS.md step 4
+    validations:
+      required: false
+
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: OS, kernel, tools, and model. Call out anything that differs from VERSIONS.md.
+      placeholder: |
+        OS:
+        Kernel:
+        Tools:
+        Model:
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, what you got, and the command or prompt you were on.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: secrets
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed API keys, tokens, passwords, cookies, and account identifiers from this report.
+          required: true
