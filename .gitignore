@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Missing Steps ----------------------------------------------------------
+# The block above is GitHub's Python gitignore. Builds may contain Python.
+# In that block, `build/` and `lib/` match a directory of that name anywhere.
+# Numbered write-ups live in `builds/`, which is not ignored. Put source in
+# `src/` so it is not swallowed by `lib/`.
+
+# Secrets and local history. Prompts and transcripts pick these up easily.
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+id_ecdsa
+credentials.json
+**/secrets.toml
+.bash_history
+.zsh_history
+.python_history
+.gitleaks/
+
+# Tooling caches a build should not commit
+node_modules/
+
+# OS junk
+.DS_Store
+Thumbs.db

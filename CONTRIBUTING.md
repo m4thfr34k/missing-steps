@@ -1,0 +1,50 @@
+# Contributing
+
+A reproduction report is the useful contribution. A note that says a build
+worked is as useful as one that says where it stopped.
+
+## Report a reproduction
+
+1. Read that build's `README.md`, `VERSIONS.md`, and the step you stopped on.
+2. Open a [Repro report](https://github.com/m4thfr34k/missing-steps/issues/new?template=repro-report.yml).
+3. Name the build folder, say whether it worked, and name the step if it did not.
+4. Include your OS and versions when they differ from `VERSIONS.md`.
+5. Leave out API keys, tokens, passwords, cookies, and account identifiers.
+
+The build index is empty until the first write-up lands. There is nothing to
+reproduce until then.
+
+## Fixes
+
+Pull requests that correct a command, a version, or a wording error are
+welcome. Keep the change to that fix.
+
+I add new builds from `_template/`, after a real run, so the series stays a
+record of what actually happened. Open an issue if you want a demo considered.
+
+## Rules
+
+- Credit the original demo and link the author.
+- Do not copy someone else's assets or code unless the licence allows it. Check every model, texture, and pack.
+- This is a personal project, done on personal time. Do not add employer material: no internal tools, tickets, logs, or screenshots from work.
+- Run `scripts/check-secrets.sh` before you commit and before you push. It uses [gitleaks](https://github.com/gitleaks/gitleaks). If gitleaks is not installed, the script exits with an error on purpose.
+
+To scan on every push, from the repository root:
+
+```bash
+chmod +x scripts/check-secrets.sh
+ln -sf ../../scripts/check-secrets.sh .git/hooks/pre-push
+```
+
+## Start a build folder
+
+From the repository root:
+
+```bash
+scripts/new-build.sh 001-short-name
+```
+
+That copies `_template/` to `builds/001-short-name/`. Replace every `TODO` from
+the run you actually did. Leave the folder uncommitted while the fields are
+still empty, and add a row to the index in `README.md` only when the write-up
+is real.
