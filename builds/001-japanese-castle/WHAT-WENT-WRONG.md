@@ -1,6 +1,8 @@
 # What went wrong
 
-The published script is Pass 4. Passes 1–3 were kept in the original project and revised. This file is the QA progression from `transcripts/METRICS.json` and the judge notes in `transcripts/BUILD_LOG.md`.
+The published script is Pass 4. Passes 1–4 are autonomous iterations of the builder/judge gauntlet inside prompt 1. Daniel sent that one build prompt. The orchestrator, the builder subagents, and the independent judge subagents then ran every pass on their own until the checks passed and the Pass 4 judge approved the build. No person tested a pass, spotted an error, and sent a follow-up prompt. Passes 1–3 were kept. This file is the QA progression from `transcripts/METRICS.json` and the judge notes in `transcripts/BUILD_LOG.md`.
+
+The audit also stores a second user message, "Work outside of the sandbox as needed", in [PROMPTS.md](PROMPTS.md). It was recorded after the four builder subagents had already started. It did not review a pass or start the next one.
 
 Standard `qa_check` reported 0 errors on every pass and still set `pass` to false, because the scene is 473,668 triangles and that checker skips z-fighting and floating above 300,000 triangles. The extended check used a 750,000-triangle limit. That is the series below.
 
@@ -15,7 +17,7 @@ Standard `qa_check` reported 0 errors on every pass and still set `pass` to fals
 
 - Symptom: `unapplied_scale` 3, `duplicate_suffix` 19, `origin_far` 1. Eleven preview PNGs. The Pass 1 judge said the requested elements were visible, the foreground needed more room, and the white stages needed stronger contrast. Extended QA was not recorded for this pass.
 - Why it failed: those 23 audit issues, plus the framing and contrast notes from the judge.
-- Fix: Pass 2's scene audit reported 0 issues. Framing was revised again before Pass 4. The Pass 1 and Pass 4 review shots are `media/pass-01-review.png` and `media/pass-04-review.png`.
+- Fix: Pass 2's scene audit reported 0 issues. The builders revised the framing again before Pass 4, still inside the same gauntlet. The Pass 1 and Pass 4 review shots are `media/pass-01-review.png` and `media/pass-04-review.png`.
 - Where it shows up: `transcripts/METRICS.json` `scene.pass_progression`, `transcripts/BUILD_LOG.md` agent 5, prompt 1 in [PROMPTS.md](PROMPTS.md).
 
 ## 2. Pass 2 extended QA reported 18 errors

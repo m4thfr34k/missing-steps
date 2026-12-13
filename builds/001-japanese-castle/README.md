@@ -16,8 +16,8 @@ Original demo reproduced: inspired by [@0x_kern](https://x.com/0x_kern)'s duel p
 | Total time (hands-on / elapsed) | 13m 52s reported active runtime / 14m 10s audit window |
 | Cost | $7.44 API equivalent at published `gpt-6.3-astra` rates. $87.07 with caching off (91% saved). About 1% of the $100 ChatGPT plan. Weekly window 95% to 96% |
 | Sessions / prompts | 1 session, 2 user prompts, 6 subagents (4 builders, 2 independent judges) |
-| One-shot? | No. Two user prompts, then four preserved passes |
-| Runs discarded | No pass folder was discarded. Passes 1–4 were kept |
+| One-shot? | No. One build prompt, then four autonomous gauntlet passes. The second user message was a sandbox note after the builders had started, not a human re-prompt |
+| Runs discarded | None. The gauntlet kept passes 1–4 on its own |
 | Clean-machine repro | Not run yet. The build machine's headless reopen is in [REPRO-LOG.md](REPRO-LOG.md) |
 
 ## Result
@@ -48,7 +48,7 @@ Timeline markers, from `transcripts/verification/reopen.json`:
 
 ![Built, frame 188](media/Built.png)
 
-Pass 1 and Pass 4 review shots, 1024×1024. Prompt 1 asked for `review_shots --mode solid`, saved as `review.png`. Pass 1's scene audit reported 23 issues. Pass 4 is the independent judge's approval. Extended geometry QA, run with a 750,000-triangle limit because standard `qa_check` skips z-fighting and floating above 300,000 triangles, went from 18 errors on Pass 2, to 1 error on Pass 3 (reed beds), to 0 errors on Pass 4.
+Pass 1 and Pass 4 review shots, 1024×1024, from the autonomous gauntlet in prompt 1. Daniel sent that prompt. The orchestrator, the builder subagents, and the independent judges ran passes 1–4 with no human re-prompt between them. Prompt 1 asked for `review_shots --mode solid`, saved as `review.png`. Pass 1's scene audit reported 23 issues. Pass 4 is the independent judge's approval. Extended geometry QA, run with a 750,000-triangle limit because standard `qa_check` skips z-fighting and floating above 300,000 triangles, went from 18 errors on Pass 2, to 1 error on Pass 3 (reed beds), to 0 errors on Pass 4.
 
 ![Pass 1 review](media/pass-01-review.png)
 
@@ -66,7 +66,7 @@ Headline measurements from `transcripts/METRICS.json`: 1,666 lines in `build_cas
 - [PROMPTS.md](PROMPTS.md): both user prompts, verbatim
 - [COMMANDS.md](COMMANDS.md): the rebuild command and the GUI scrub command
 - [VERSIONS.md](VERSIONS.md): OS, Blender, model, skills, date
-- [WHAT-WENT-WRONG.md](WHAT-WENT-WRONG.md): the four QA passes, and the fixes
+- [WHAT-WENT-WRONG.md](WHAT-WENT-WRONG.md): the four autonomous gauntlet passes, and the fixes
 - [REPRO-LOG.md](REPRO-LOG.md): what a clean-machine pass is, and the original headless check
 - [transcripts/](transcripts/): `METRICS.json`, `VERSIONS.json`, `BUILD_LOG.md`, and `verification/`
 - [src/](src/): `build_castle.py`
