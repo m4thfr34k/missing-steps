@@ -74,6 +74,12 @@ A large build may later move to its own repository. This index will link to it.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to file a report.
 
+## Support
+
+Everything here is free and open. If a build helped you, you can [buy me a coffee](https://buymeacoffee.com/daniel_charp) to help cover the API credits, compute, and tools behind the next one.
+
+<a href="https://buymeacoffee.com/daniel_charp"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="45"></a>
+
 ## Licence
 
 The text and code in this repository are [MIT](LICENSE).
