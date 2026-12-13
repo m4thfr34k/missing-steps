@@ -2,6 +2,13 @@
 
 A procedural Japanese castle and its grounds, animated through four construction stages and dusk. One Python file builds the scene in headless Blender. No reference image, downloaded model, or image texture was used.
 
+## Start here
+
+> Read [PREREQUISITES.md](PREREQUISITES.md) before you install anything or run a command.
+>
+> - **Path 1 — Run the finished script (~1 minute).** Blender 5.3.1 and git. Then [COMMANDS.md](COMMANDS.md) steps 1–2.
+> - **Path 2 — Reproduce the full AI agent build from scratch (~15 minutes).** Every tool and skill is listed in that file. Then paste the prompt in [PROMPTS.md](PROMPTS.md).
+
 Result: a 10 second film at 1920×1080 and 24 fps, plus five stage stills, in [`media/`](media/). The generated `castle.blend` is gitignored. [`src/build_castle.py`](src/build_castle.py) writes it beside itself. The original unpublished blend was 5,646,009 bytes.
 
 Original demo reproduced: inspired by [@0x_kern](https://x.com/0x_kern)'s duel post, <https://x.com/0x_kern/status/2131855780139905462>. The rebuild followed the written brief in [PROMPTS.md](PROMPTS.md).
@@ -58,11 +65,14 @@ Headline measurements from `transcripts/METRICS.json`: 1,666 lines in `build_cas
 
 ## Steps in one screen
 
+The four steps below are Path 1 in [PREREQUISITES.md](PREREQUISITES.md). Path 2 in that file is the full agent run.
+
 1. Check [VERSIONS.md](VERSIONS.md). You need Blender 5.3.1.
 2. From the repository root, run the headless rebuild in [COMMANDS.md](COMMANDS.md). It writes `src/castle.blend` and prints object and cherry counts.
 3. Launch the same script in the Blender GUI, go to frame 1, and play the timeline.
 4. Compare what you see with `media/Dusk.png` and `media/final_timeline.mp4`.
 
+- [PREREQUISITES.md](PREREQUISITES.md): tools, skills, and the two ways to start
 - [PROMPTS.md](PROMPTS.md): both user prompts, verbatim
 - [COMMANDS.md](COMMANDS.md): the rebuild command and the GUI scrub command
 - [VERSIONS.md](VERSIONS.md): OS, Blender, model, skills, date
@@ -80,6 +90,8 @@ The run loaded skills from a local checkout. Those skills are not copied into th
 
 - [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills): 32 Blender skills were installed, and 14 of them were loaded.
 - [obra/superpowers](https://github.com/obra/superpowers): `verification-before-completion` was loaded.
+
+Install paths for a new machine are in [PREREQUISITES.md](PREREQUISITES.md).
 
 `transcripts/VERSIONS.json` lists every installed skill name. It does not record the licence text of those repositories.
 

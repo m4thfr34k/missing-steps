@@ -23,8 +23,8 @@ are on X: [@daniel_charp](https://x.com/daniel_charp).
 
 ## How to use a build
 
-1. Open the build's `README.md` and check `VERSIONS.md` against your setup.
-2. Follow `COMMANDS.md` and `PROMPTS.md` in order.
+1. Open the build's `README.md`. Read `PREREQUISITES.md` first, then check `VERSIONS.md` against your setup.
+2. Follow the path you picked: `COMMANDS.md` for the finished script, or `PROMPTS.md` for the agent run.
 3. Compare what you get with the clip or screenshot in that build's README.
 4. Open a [Repro report](https://github.com/m4thfr34k/missing-steps/issues/new?template=repro-report.yml): what worked, or the step where you got stuck.
 
@@ -39,6 +39,7 @@ One folder per build, copied from [`_template/`](_template/):
 
 | File | What it holds |
 |---|---|
+| `PREREQUISITES.md` | Tools, skills, and the two ways to start |
 | `README.md` | Result, time, cost, and whether a clean machine reproduced it |
 | `PROMPTS.md` | Every prompt, verbatim, in order, with the outcome |
 | `COMMANDS.md` | Every command, copy-paste ready |
