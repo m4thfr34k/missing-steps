@@ -519,17 +519,22 @@ def parse_rollout(path):
     if prev is not None:
         add_tokens(accumulated, prev)
     delta_sum = empty_tokens()
+    request_usages = []
     prev_tot = None
     for info in tc:
         tot = info.get("total_token_usage") or {}
         if prev_tot is not None and tot and tot == prev_tot:
             continue
-        add_tokens(delta_sum, info.get("last_token_usage") or {})
+        last = info.get("last_token_usage") or {}
+        usage = {k: int(last.get(k) or 0) for k in TOKEN_KEYS}
+        request_usages.append(usage)
+        add_tokens(delta_sum, usage)
         prev_tot = tot or prev_tot
     rec_sum = empty_tokens()
     for u in tur:
         add_tokens(rec_sum, u)
     keys = ("input_tokens", "output_tokens", "total_tokens")
+    r["request_usages"] = request_usages
     r["tokens_sum_of_deltas"] = delta_sum
     r["tokens_sum_of_usage_records"] = rec_sum if tur else None
     r["cumulative_resets"] = resets
@@ -576,11 +581,49 @@ def summarize_tokens(threads):
     return groups, grand
 
 
+def _rates_for_request(pr, usage):
+    """Long-context rates apply to a request whose input exceeds the threshold."""
+    thr = pr.get("long_context_threshold_input_tokens")
+    long_rates = pr.get("long")
+    if thr and long_rates and int(usage.get("input_tokens") or 0) > thr:
+        return "long", long_rates
+    return "short", pr["short"]
+
+
+def _usage_cost(rates, usage):
+    inp = int(usage.get("input_tokens") or 0)
+    cached = int(usage.get("cached_input_tokens") or 0)
+    out_tok = int(usage.get("output_tokens") or 0)
+    c_uncached = (inp - cached) / 1e6 * rates["input"]
+    c_cached = cached / 1e6 * rates["cached_input"]
+    c_out = out_tok / 1e6 * rates["output"]
+    c_nocache = inp / 1e6 * rates["input"] + c_out
+    return c_uncached, c_cached, c_out, c_nocache
+
+
+def _requests_for_cost(thread, threshold):
+    """Per-request usage captured from info.last_token_usage.
+
+    Each item is (usage, force_long). A thread with no per-request rows falls
+    back to its cumulative total. If that thread still recorded a request
+    above the threshold, the fallback total is priced at the long rates so
+    the estimate does not understate the bill. The token counts stay as
+    recorded. Callers that have the rows should pass them.
+    """
+    usages = thread.get("request_usages")
+    if usages and any(int(u.get("input_tokens") or 0) or int(u.get("output_tokens") or 0) for u in usages):
+        return [(dict(u), False) for u in usages]
+    usage = {k: int((thread.get("tokens") or {}).get(k) or 0) for k in TOKEN_KEYS}
+    force_long = bool(threshold and int(thread.get("max_request_input_tokens") or 0) > threshold)
+    return [(usage, force_long)]
+
+
 def api_cost(threads, prices):
     out = {"note": "Estimate of what the same token usage would cost on the OpenAI API at Standard rates. "
                    "cached_input_tokens is a subset of input_tokens; reasoning_output_tokens is a subset of output_tokens "
-                   "and is billed at the output rate. Long-context rates would apply to any single request whose input "
-                   "exceeds the threshold (see max_request_input_tokens per thread).",
+                   "and is billed at that request's output rate. Each request whose input_tokens exceed "
+                   "long_context_threshold_input_tokens is priced at the long-context rates; every other request "
+                   "stays on the short-context rates.",
            "by_model": {}, "total_usd": 0.0}
     for t in threads:
         if not t.get("exists"):
@@ -588,11 +631,13 @@ def api_cost(threads, prices):
         ms = t.get("models") or ["unknown"]
         model = ms[0] if len(ms) == 1 else ",".join(ms)
         bm = out["by_model"].setdefault(model, {"threads": 0, "kinds": set(), "tokens": empty_tokens(),
-                                                "max_request_input_tokens": 0})
+                                                "max_request_input_tokens": 0, "_priced": []})
         bm["threads"] += 1
         bm["kinds"].add(t["kind"])
         bm["max_request_input_tokens"] = max(bm["max_request_input_tokens"], t.get("max_request_input_tokens") or 0)
-        add_tokens(bm["tokens"], t["tokens"])
+        add_tokens(bm["tokens"], t.get("tokens") or {})
+        thr_hint = (prices.get(model) or {}).get("long_context_threshold_input_tokens")
+        bm["_priced"].extend(_requests_for_cost(t, thr_hint))
     total = 0.0
     for model, bm in out["by_model"].items():
         bm["kinds"] = sorted(bm["kinds"])
@@ -600,23 +645,47 @@ def api_cost(threads, prices):
         tk = bm["tokens"]
         uncached = tk["input_tokens"] - tk["cached_input_tokens"]
         bm["uncached_input_tokens"] = uncached
+        priced = bm.pop("_priced")
         if not pr:
             bm["pricing"] = None
             bm["cost_usd"] = None
             bm["pricing_note"] = "No published API pricing recorded for this model slug in this script."
+            bm["long_context_requests"] = 0
+            bm["short_context_requests"] = 0
             continue
         s = pr["short"]
         thr = pr.get("long_context_threshold_input_tokens")
-        bm["long_context_requests_possible"] = bool(thr and bm["max_request_input_tokens"] > thr)
-        c_uncached = uncached / 1e6 * s["input"]
-        c_cached = tk["cached_input_tokens"] / 1e6 * s["cached_input"]
-        c_out = tk["output_tokens"] / 1e6 * s["output"]
-        bm["pricing"] = {"tier": "Standard, short context", "usd_per_1m": s, "source": pr.get("source"),
-                         "long_context": pr.get("long"), "long_context_threshold_input_tokens": thr}
+        c_uncached = c_cached = c_out = c_nocache = 0.0
+        long_requests = short_requests = 0
+        for usage, force_long in priced:
+            tier, rates = _rates_for_request(pr, usage)
+            if force_long and pr.get("long"):
+                tier, rates = "long", pr["long"]
+            part = _usage_cost(rates, usage)
+            c_uncached += part[0]
+            c_cached += part[1]
+            c_out += part[2]
+            c_nocache += part[3]
+            if tier == "long":
+                long_requests += 1
+            else:
+                short_requests += 1
+        bm["long_context_requests"] = long_requests
+        bm["short_context_requests"] = short_requests
+        bm["long_context_requests_possible"] = long_requests > 0 or bool(thr and bm["max_request_input_tokens"] > thr)
+        if long_requests and short_requests:
+            tier_name = "Standard, short and long context"
+        elif long_requests:
+            tier_name = "Standard, long context"
+        else:
+            tier_name = "Standard, short context"
+        bm["pricing"] = {"tier": tier_name, "usd_per_1m": s, "source": pr.get("source"),
+                         "long_context": pr.get("long"), "long_context_threshold_input_tokens": thr,
+                         "long_context_requests": long_requests, "short_context_requests": short_requests}
         bm["cost_breakdown_usd"] = {"uncached_input": round(c_uncached, 4), "cached_input": round(c_cached, 4),
                                     "output_including_reasoning": round(c_out, 4)}
         bm["cost_usd"] = round(c_uncached + c_cached + c_out, 4)
-        bm["cost_if_no_caching_usd"] = round(tk["input_tokens"] / 1e6 * s["input"] + c_out, 4)
+        bm["cost_if_no_caching_usd"] = round(c_nocache, 4)
         total += bm["cost_usd"]
     out["total_usd"] = round(total, 4)
     return out
@@ -1010,8 +1079,15 @@ def build_markdown(m, v):
                     continue
                 r = bm["pricing"]["usd_per_1m"]
                 cb = bm["cost_breakdown_usd"]
-                L.append("| %s | %s | in $%.2f / cached $%.2f / out $%.2f | $%.4f | $%.4f | $%.4f | $%.4f | $%.4f |" % (
-                    model, bm["threads"], r["input"], r["cached_input"], r["output"], cb["uncached_input"], cb["cached_input"],
+                if bm.get("long_context_requests"):
+                    lg = bm["pricing"]["long_context"]
+                    rates = ("short in $%.2f / cached $%.2f / out $%.2f; long in $%.2f / cached $%.2f / out $%.2f (%d over threshold)"
+                             % (r["input"], r["cached_input"], r["output"], lg["input"], lg["cached_input"], lg["output"],
+                                bm["long_context_requests"]))
+                else:
+                    rates = "in $%.2f / cached $%.2f / out $%.2f" % (r["input"], r["cached_input"], r["output"])
+                L.append("| %s | %s | %s | $%.4f | $%.4f | $%.4f | $%.4f | $%.4f |" % (
+                    model, bm["threads"], rates, cb["uncached_input"], cb["cached_input"],
                     cb["output_including_reasoning"], bm["cost_usd"], bm["cost_if_no_caching_usd"]))
             L.append("")
         L += ["Source: https://developers.openai.com/api/docs/pricing", "", cost.get("linked", {}).get("note", ""), ""]
