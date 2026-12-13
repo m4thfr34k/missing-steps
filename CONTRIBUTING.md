@@ -40,6 +40,8 @@ The script follows that symlink back to the repository before it scans. A copy o
 
 ## Start a build folder
 
+An agent working in a clone follows [AGENTS.md](AGENTS.md) for the branch, the gauntlet, and the scan. [CLAUDE.md](CLAUDE.md) points at that file.
+
 From the repository root:
 
 ```bash

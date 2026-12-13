@@ -35,6 +35,8 @@ follow-up prompts it really took, and how many runs I discarded.
 
 ## Repo layout
 
+[`AGENTS.md`](AGENTS.md) is the standing instruction for an AI coding agent starting a new build in a clone of this repo. [`CLAUDE.md`](CLAUDE.md) is `@AGENTS.md`, so Claude Code loads that same file.
+
 One folder per build, copied from [`_template/`](_template/):
 
 | File | What it holds |
