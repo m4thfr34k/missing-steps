@@ -14,4 +14,4 @@ Create the next folder from the template, from the repository root:
 scripts/new-build.sh 002-short-name
 ```
 
-That copies [`_template/`](../_template/) and fills in the build number on the title line. Replace every `TODO` before you commit the folder.
+That copies [`_template/`](../_template/), including `PREREQUISITES.md`, and fills in the build number on the title line. Replace every `TODO` before you commit the folder.

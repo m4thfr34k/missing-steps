@@ -4,6 +4,13 @@
 
 TODO: one sentence on what this build is.
 
+## Start here
+
+> Read [PREREQUISITES.md](PREREQUISITES.md) before you install anything or run a command.
+>
+> - **Path 1 — TODO: short path (~TODO).** TODO: the only tools, and which steps in COMMANDS.md.
+> - **Path 2 — TODO: full path (~TODO).** TODO: one line. The checklist lives in PREREQUISITES.md.
+
 Result: TODO: clip, screenshot, or a short description of the observable outcome. Put the file in `media/`.
 
 Original demo reproduced: TODO: link and author.
@@ -31,6 +38,7 @@ If this build is not a reproduction of someone else's demo, replace the line abo
 
 Keep this list short enough to read without hunting, and accurate enough that the other files do not contradict it.
 
+- [PREREQUISITES.md](PREREQUISITES.md): tools, skills, and the two ways to start
 - [PROMPTS.md](PROMPTS.md): every prompt, verbatim, in order, with the outcome
 - [COMMANDS.md](COMMANDS.md): every command, copy-paste ready
 - [VERSIONS.md](VERSIONS.md): OS, tools, models, settings, date

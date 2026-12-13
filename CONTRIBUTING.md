@@ -5,7 +5,7 @@ worked is as useful as one that says where it stopped.
 
 ## Report a reproduction
 
-1. Read that build's `README.md`, `VERSIONS.md`, and the step you stopped on.
+1. Read that build's `README.md`, `PREREQUISITES.md`, `VERSIONS.md`, and the step you stopped on.
 2. Open a [Repro report](https://github.com/m4thfr34k/missing-steps/issues/new?template=repro-report.yml).
 3. Name the build folder, say whether it worked, and name the step if it did not.
 4. Include your OS and versions when they differ from `VERSIONS.md`.
@@ -46,7 +46,9 @@ From the repository root:
 scripts/new-build.sh 001-short-name
 ```
 
-That copies `_template/` to `builds/001-short-name/`. Replace every `TODO` from
-the run you actually did. Leave the folder uncommitted while the fields are
-still empty, and add a row to the index in `README.md` only when the write-up
-is real.
+That copies `_template/` to `builds/001-short-name/`, including `PREREQUISITES.md`.
+`scripts/new-build.sh` copies the template directory as a whole, so a
+`PREREQUISITES.md` in `_template/` is included on its own. Replace every `TODO`
+from the run you actually did, including the two paths in that file. Leave the
+folder uncommitted while the fields are still empty, and add a row to the index
+in `README.md` only when the write-up is real.
