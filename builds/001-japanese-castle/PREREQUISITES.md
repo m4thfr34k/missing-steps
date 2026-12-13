@@ -115,7 +115,7 @@ git clone https://github.com/EL4CTEO/blender-skills.git ~/src/blender-skills
 bash ~/src/blender-skills/install/install.sh --agent agents
 ```
 
-Expected: a line that starts with `installed`, names your `.agents/skills` directory, and ends with `(agents)`. The script prints the absolute path, for example `installed 32 skills -> /home/you/.agents/skills (agents)`. The count is however many skills that revision ships.
+Expected: a line that starts with `installed`, names your `.agents/skills` directory as an absolute path, and ends with `(agents)`. The count is however many skills that revision ships.
 
 ### 5. obra/superpowers
 
