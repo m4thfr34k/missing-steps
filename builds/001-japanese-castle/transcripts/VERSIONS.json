@@ -1,0 +1,80 @@
+{
+  "captured_at_local": "2026-12-12T20:53:23-05:00",
+  "os": {
+    "system": "Linux",
+    "release": "7.0.0-44-generic",
+    "machine": "x86_64",
+    "distro": "Ubuntu 24.04.5 LTS"
+  },
+  "cpu_count": 16,
+  "gpu": [
+    "NVIDIA GeForce RTX 3080 Ti, 595.99.02, 12288 MiB"
+  ],
+  "blender": {
+    "path": "/usr/local/bin/blender",
+    "version": "5.3.1",
+    "build_date": "2026-12-08",
+    "build_time": "01:31:17",
+    "build_commit_date": "2026-12-07",
+    "build_commit_time": "15:20",
+    "build_hash": "6dba84d904e6",
+    "build_branch": "blender-v5.3-release",
+    "build_platform": "Linux",
+    "build_type": "Release",
+    "build_c_flags": "-Wall -Werror=implicit-function-declaration -Wstrict-prototypes -Werror=return-type -Werror=vla -Wmissing-prototypes -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wlogical-op -Wundef -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Wformat-signedness -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off",
+    "build_c++_flags": "-Wuninitialized -Wredundant-decls -Wall -Wno-invalid-offsetof -Wno-sign-compare -Wlogical-op -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Werror=return-type -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wundef -Wcomma-subscript -Wformat-signedness -Wrestrict -Wno-suggest-override -Wuninitialized -Wno-stringop-overread -Wno-stringop-overflow -Wimplicit-fallthrough=5 -Wundef -Wmissing-declarations  -march=x86-64-v2 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off",
+    "build_link_flags": "",
+    "build_system": "CMake"
+  },
+  "python_host": {
+    "version": "3.12.3",
+    "executable": "/usr/bin/python3"
+  },
+  "codex_cli_on_path": "codex-cli 0.177.3",
+  "codex_cli_version_in_rollouts": [
+    "0.177.1"
+  ],
+  "originator_in_rollouts": [
+    "Codex Desktop"
+  ],
+  "skills": {
+    "path": "<HOME>/.agents/skills",
+    "skill_count": 34,
+    "skills": [
+      "blender-addon-development",
+      "blender-animation",
+      "blender-asset-qa",
+      "blender-camera-framing",
+      "blender-character-rigging",
+      "blender-clothing",
+      "blender-compositing",
+      "blender-core",
+      "blender-environment-kits",
+      "blender-export-pipelines",
+      "blender-facial-shapekeys",
+      "blender-game-optimization",
+      "blender-gaussian-splats",
+      "blender-geometry-nodes",
+      "blender-hair-grooming",
+      "blender-hardsurface-modeling",
+      "blender-interchange-qa",
+      "blender-lighting-lookdev",
+      "blender-pbr-materials",
+      "blender-pipeline-automation",
+      "blender-rendering",
+      "blender-retopology-uv",
+      "blender-scene-setup",
+      "blender-sculpting",
+      "blender-simulation",
+      "blender-stylized-npr",
+      "blender-texture-baking",
+      "blender-texturing",
+      "blender-time-of-day",
+      "blender-video-editing",
+      "blender-weather-fx",
+      "blender-workflow-recipes",
+      "hf-cli",
+      "verification-before-completion"
+    ]
+  }
+}

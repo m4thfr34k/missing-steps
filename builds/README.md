@@ -2,12 +2,16 @@
 
 Numbered builds go in this directory, one folder each (`001-short-name/`).
 
-No build has been published yet. The index in the [repository README](../README.md) stays on "coming soon" until the first write-up comes from a real run.
+| Folder | What it is |
+|---|---|
+| [001-japanese-castle](001-japanese-castle/) | Procedural Japanese castle, Blender 5.3.1, 10 s film |
 
-Create a folder from the template, from the repository root:
+The index in the [repository README](../README.md) lists the same build.
+
+Create the next folder from the template, from the repository root:
 
 ```bash
-scripts/new-build.sh 001-short-name
+scripts/new-build.sh 002-short-name
 ```
 
 That copies [`_template/`](../_template/) and fills in the build number on the title line. Replace every `TODO` before you commit the folder.
