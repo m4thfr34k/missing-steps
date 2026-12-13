@@ -249,3 +249,16 @@ node_modules/
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Local agent state. These pick up credentials and session logs.
+.codex-audit.jsonl
+.aws/
+.agents/
+.codex/
+
+# .ruff_cache/ is already ignored with the other Ruff entries above.
+
+# Generated Blender files embed the absolute path of the machine that saved
+# them. Rebuild from the build's COMMANDS.md. *.blend1 is Blender's backup.
+*.blend
+*.blend1

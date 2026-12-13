@@ -8,13 +8,13 @@ body:
         A report that says "worked" is as useful as one that says where it failed.
         Compare your setup with that build's VERSIONS.md, and do not paste API keys, tokens, passwords, or cookies.
 
-        The build index is empty until the first write-up is published. If you are early, say which demo you tried anyway.
+        Name the build folder from the index in the repository README. Build 001 is 001-japanese-castle.
 
   - type: input
     id: build
     attributes:
       label: Build
-      description: Folder under builds/, such as 001-short-name. Use "none yet" if the index is still empty.
+      description: Folder under builds/, such as 001-japanese-castle.
       placeholder: 001-short-name
     validations:
       required: true

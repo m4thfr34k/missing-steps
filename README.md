@@ -12,15 +12,14 @@ rebuilds them and publishes everything needed to get the same result:
 
 Built on Linux. Personal projects, on personal time. Opinions are my own.
 
-No build has been published yet. The table below stays on "coming soon" until
-the first one is reproduced and written up. Posts from the series are on X:
-[@daniel_charp](https://x.com/daniel_charp).
+Build 001 is a procedural Japanese castle animation. Posts from the series
+are on X: [@daniel_charp](https://x.com/daniel_charp).
 
 ## Builds
 
 | # | Build | Result | Time | Cost | Repro |
 |---|---|---|---|---|---|
-| 001 | _coming soon_ | | | | |
+| 001 | [Japanese castle](builds/001-japanese-castle/) | 10 s film, 1920×1080 | 13m 52s | $7.44 | not yet |
 
 ## How to use a build
 
@@ -48,10 +47,19 @@ One folder per build, copied from [`_template/`](_template/):
 | `REPRO-LOG.md` | A clean-machine re-run: date, who, pass or fail |
 | `transcripts/` | Raw session logs, with secrets removed |
 
-[`builds/`](builds/) is empty on purpose. Start a folder from the repository root:
+[`builds/`](builds/) holds one folder per build. Start the next folder from the repository root:
 
 ```bash
-scripts/new-build.sh 001-short-name
+scripts/new-build.sh 002-short-name
+```
+
+[`scripts/missing_steps_prep.py`](scripts/missing_steps_prep.py) reads a Codex
+project folder and writes `METRICS.json`, `VERSIONS.json`, and `BUILD_LOG.md`
+for that write-up. It redacts home-directory and media-volume paths. Build 001
+was prepared with it.
+
+```bash
+python3 scripts/missing_steps_prep.py --project-dir path/to/project
 ```
 
 A large build may later move to its own repository. This index will link to it.

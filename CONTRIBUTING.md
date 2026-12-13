@@ -11,8 +11,8 @@ worked is as useful as one that says where it stopped.
 4. Include your OS and versions when they differ from `VERSIONS.md`.
 5. Leave out API keys, tokens, passwords, cookies, and account identifiers.
 
-The build index is empty until the first write-up lands. There is nothing to
-reproduce until then.
+The first write-up is [001-japanese-castle](builds/001-japanese-castle/).
+Name that folder, or a later one, in the report.
 
 ## Fixes
 
